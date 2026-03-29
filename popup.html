@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h2>Knowledge Assistant</h2>
+      <button type="button" id="settingsBtn" class="icon-btn" title="Settings">&#9881;</button>
+    </div>
+
+    <div id="knowledgePanel" class="knowledge-panel">
+      <div class="section-header">
+        <span>Knowledge sources</span>
+        <div class="section-actions">
+          <button type="button" id="addTabBtn" class="btn-small">This tab</button>
+          <button type="button" id="addSourceBtn" class="btn-small">+ URL</button>
+        </div>
+      </div>
+      <ul id="sourceList" class="source-list"></ul>
+    </div>
+
+    <div id="chatPanel" class="chat-panel">
+      <div id="messages" class="messages"></div>
+      <div class="input-area">
+        <textarea id="userInput" placeholder="Ask about your sources..." rows="2"></textarea>
+        <button type="button" id="sendBtn">Send</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="settingsModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="modal-content">
+      <h3 id="settingsTitle">Settings</h3>
+      <label class="field-label" for="apiKeyInput">OpenRouter API key</label>
+      <input type="password" id="apiKeyInput" autocomplete="off" placeholder="sk-or-...">
+      <label class="field-label" for="modelInput">Model id (optional)</label>
+      <input type="text" id="modelInput" placeholder="mistralai/mistral-7b-instruct:free">
+      <p class="hint">Key is stored only in this browser (extension storage).</p>
+      <div class="modal-actions">
+        <button type="button" id="saveSettingsBtn">Save</button>
+        <button type="button" id="closeSettingsBtn" class="btn-secondary">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+Knowledge Assistant — run locally (Chrome / Edge)
+
+1. Open: chrome://extensions/  (or edge://extensions/)
+2. Turn on "Developer mode"
+3. Click "Load unpacked"
+4. Select this folder: knowledge-chatbot-extension
+
+5. Click the extension icon → gear → paste your OpenRouter API key → Save
+   (Create a key at https://openrouter.ai — free tier is enough for demos.)
+
+6. Add sources: "+ URL" or "This tab" (captures visible text on the current page)
+7. Ask a question and Send
+
+If icon.png is missing, from this folder in PowerShell run:
+  [IO.File]::WriteAllBytes("$pwd\icon.png", [Convert]::FromBase64String('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M/wHwAEgwJ/l9Q9WQAAAABJRU5ErkJggg=='))
+
+Or: node setup-icons.js  (if Node.js is installed)
